@@ -16,10 +16,36 @@
 		E01A000D2D4F8C0000000007 /* UIImage+Crop.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01A000C2D4F8C0000000007 /* UIImage+Crop.swift */; };
 		E01A000F2D4F8C0000000008 /* VideoPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01A000E2D4F8C0000000008 /* VideoPreviewView.swift */; };
 		E01A00112D4F8C0000000009 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01A00102D4F8C0000000009 /* ShareSheet.swift */; };
+		E02A00012D4F8C0000000001 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02A00002D4F8C0000000001 /* ShareViewController.swift */; };
+		E02A00052D4F8C0000000005 /* ShareExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = E02A00042D4F8C0000000004 /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E03A00012D4F8C0000000001 /* swift-video-generator in Frameworks */ = {isa = PBXBuildFile; productRef = E03A00002D4F8C0000000001 /* swift-video-generator */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		E02A00062D4F8C0000000006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E01AFFF72D4F8C0000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E02A00032D4F8C0000000003;
+			remoteInfo = ShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E02A00082D4F8C0000000008 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E02A00052D4F8C0000000005 /* ShareExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
-		E01AFFFF2D4F8C0000000000 /* SongCover.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SongCover.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E01A00002D4F8C0000000001 /* SongCoverApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongCoverApp.swift; sourceTree = "<group>"; };
 		E01A00022D4F8C0000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		E01A00042D4F8C0000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -29,10 +55,25 @@
 		E01A000C2D4F8C0000000007 /* UIImage+Crop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Crop.swift"; sourceTree = "<group>"; };
 		E01A000E2D4F8C0000000008 /* VideoPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPreviewView.swift; sourceTree = "<group>"; };
 		E01A00102D4F8C0000000009 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
+		E01A00122D4F8C000000000A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E01A00132D4F8C000000000B /* SongCover.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SongCover.entitlements; sourceTree = "<group>"; };
+		E01AFFFF2D4F8C0000000000 /* SongCover.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SongCover.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E02A00002D4F8C0000000001 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		E02A00012D4F8C0000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E02A00022D4F8C0000000003 /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
+		E02A00042D4F8C0000000004 /* ShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		E01AFFFC2D4F8C0000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E03A00012D4F8C0000000001 /* swift-video-generator in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E02A00092D4F8C0000000009 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -46,6 +87,7 @@
 			isa = PBXGroup;
 			children = (
 				E01B00002D4F8C0000000000 /* SongCover */,
+				E02A000A2D4F8C000000000A /* ShareExtension */,
 				E01B00012D4F8C0000000000 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -59,6 +101,8 @@
 				E01B00032D4F8C0000000000 /* Services */,
 				E01B00042D4F8C0000000000 /* Extensions */,
 				E01A00042D4F8C0000000003 /* Assets.xcassets */,
+				E01A00122D4F8C000000000A /* Info.plist */,
+				E01A00132D4F8C000000000B /* SongCover.entitlements */,
 			);
 			path = SongCover;
 			sourceTree = "<group>";
@@ -67,6 +111,7 @@
 			isa = PBXGroup;
 			children = (
 				E01AFFFF2D4F8C0000000000 /* SongCover.app */,
+				E02A00042D4F8C0000000004 /* ShareExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -98,6 +143,16 @@
 			path = Extensions;
 			sourceTree = "<group>";
 		};
+		E02A000A2D4F8C000000000A /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				E02A00002D4F8C0000000001 /* ShareViewController.swift */,
+				E02A00012D4F8C0000000002 /* Info.plist */,
+				E02A00022D4F8C0000000003 /* ShareExtension.entitlements */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -108,15 +163,37 @@
 				E01AFFFB2D4F8C0000000000 /* Sources */,
 				E01AFFFC2D4F8C0000000000 /* Frameworks */,
 				E01AFFFD2D4F8C0000000000 /* Resources */,
+				E02A00082D4F8C0000000008 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E02A00072D4F8C0000000007 /* PBXTargetDependency */,
+			);
+			name = SongCover;
+			packageProductDependencies = (
+				E03A00002D4F8C0000000001 /* Cabbage */,
+			);
+			productName = SongCover;
+			productReference = E01AFFFF2D4F8C0000000000 /* SongCover.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E02A00032D4F8C0000000003 /* ShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E02A000B2D4F8C000000000B /* Build configuration list for PBXNativeTarget "ShareExtension" */;
+			buildPhases = (
+				E02A000C2D4F8C000000000C /* Sources */,
+				E02A00092D4F8C0000000009 /* Frameworks */,
+				E02A000D2D4F8C000000000D /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = SongCover;
-			productName = SongCover;
-			productReference = E01AFFFF2D4F8C0000000000 /* SongCover.app */;
-			productType = "com.apple.product-type.application";
+			name = ShareExtension;
+			productName = ShareExtension;
+			productReference = E02A00042D4F8C0000000004 /* ShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -131,6 +208,9 @@
 					E01AFFFE2D4F8C0000000000 = {
 						CreatedOnToolsVersion = 15.0;
 					};
+					E02A00032D4F8C0000000003 = {
+						CreatedOnToolsVersion = 15.0;
+					};
 				};
 			};
 			buildConfigurationList = E01AFFFA2D4F8C0000000000 /* Build configuration list for PBXProject "SongCover" */;
@@ -142,11 +222,15 @@
 				Base,
 			);
 			mainGroup = E01AFFF62D4F8C0000000000;
+			packageReferences = (
+				E03A00022D4F8C0000000002 /* XCRemoteSwiftPackageReference "swift-video-generator" */,
+			);
 			productRefGroup = E01B00012D4F8C0000000000 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				E01AFFFE2D4F8C0000000000 /* SongCover */,
+				E02A00032D4F8C0000000003 /* ShareExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -157,6 +241,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				E01A00052D4F8C0000000003 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E02A000D2D4F8C000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -178,7 +269,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E02A000C2D4F8C000000000C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E02A00012D4F8C0000000001 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E02A00072D4F8C0000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E02A00032D4F8C0000000003 /* ShareExtension */;
+			targetProxy = E02A00062D4F8C0000000006 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		E01B00062D4F8C0000000000 /* Debug */ = {
@@ -233,7 +340,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -290,7 +397,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -303,13 +410,16 @@
 		E01B00082D4F8C0000000000 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SongCover/SongCover.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = CRK9MJP8UZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SongCover/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -331,13 +441,16 @@
 		E01B00092D4F8C0000000000 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SongCover/SongCover.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = CRK9MJP8UZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SongCover/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -350,6 +463,58 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.songcover.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E02A000E2D4F8C000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = CRK9MJP8UZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SongCover;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.songcover.app.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E02A000F2D4F8C000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = CRK9MJP8UZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SongCover;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.songcover.app.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -377,7 +542,35 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		E02A000B2D4F8C000000000B /* Build configuration list for PBXNativeTarget "ShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E02A000E2D4F8C000000000E /* Debug */,
+				E02A000F2D4F8C000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E03A00022D4F8C0000000002 /* XCRemoteSwiftPackageReference "swift-video-generator" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dev-labs-bg/swift-video-generator.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E03A00002D4F8C0000000001 /* swift-video-generator */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E03A00022D4F8C0000000002 /* XCRemoteSwiftPackageReference "swift-video-generator" */;
+			productName = "swift-video-generator";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E01AFFF72D4F8C0000000000 /* Project object */;
 }

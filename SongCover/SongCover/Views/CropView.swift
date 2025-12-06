@@ -9,55 +9,64 @@ struct CropView: View {
     @State private var lastScale: CGFloat = 1.0
     @State private var offset: CGSize = .zero
     @State private var lastOffset: CGSize = .zero
-    @State private var cropFrameSize: CGSize = .zero
+    @State private var viewSize: CGSize = .zero
 
-    private let aspectRatio: CGFloat = 4.0 / 5.0 // Instagram portrait
+    private let aspectRatio: CGFloat = 4.0 / 5.0 // Instagram portrait (width/height)
+
+    private var cropWidth: CGFloat {
+        guard viewSize.width > 40, viewSize.height > 100 else { return 300 }
+        let availableWidth = viewSize.width - 40
+        let availableHeight = viewSize.height - 100
+        return min(availableWidth, availableHeight * aspectRatio)
+    }
+
+    private var cropHeight: CGFloat {
+        cropWidth / aspectRatio
+    }
 
     var body: some View {
-        GeometryReader { geometry in
-            let availableWidth = geometry.size.width - 40
-            let availableHeight = geometry.size.height - 100
-            let cropWidth = min(availableWidth, availableHeight * aspectRatio)
-            let cropHeight = cropWidth / aspectRatio
+        ZStack {
+            Color.black.ignoresSafeArea()
 
-            ZStack {
-                Color.black.ignoresSafeArea()
+            // Image layer
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFill()
+                .scaleEffect(scale)
+                .offset(offset)
+                .frame(width: cropWidth, height: cropHeight)
+                .clipped()
+                .contentShape(Rectangle())
+                .gesture(dragGesture)
+                .gesture(magnificationGesture)
+                .accessibilityLabel("Image to crop")
+                .accessibilityHint("Pinch to zoom, drag to position")
 
-                // Image layer
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .scaleEffect(scale)
-                    .offset(offset)
-                    .frame(width: cropWidth, height: cropHeight)
-                    .clipped()
-                    .gesture(dragGesture)
-                    .gesture(magnificationGesture)
-                    .accessibilityLabel("Image to crop")
-                    .accessibilityHint("Pinch to zoom, drag to position")
+            // Crop frame overlay
+            RoundedRectangle(cornerRadius: 4)
+                .stroke(Color.white, lineWidth: 2)
+                .frame(width: cropWidth, height: cropHeight)
 
-                // Crop frame overlay
-                RoundedRectangle(cornerRadius: 4)
-                    .stroke(Color.white, lineWidth: 2)
-                    .frame(width: cropWidth, height: cropHeight)
-
-                // Corner indicators
-                cropCorners(width: cropWidth, height: cropHeight)
-
-                // Instruction text
-                VStack {
-                    Spacer()
-                    Text("Pinch to zoom, drag to position")
-                        .font(.caption)
-                        .foregroundColor(.white.opacity(0.7))
-                        .padding(.bottom, 20)
-                }
-            }
-            .onAppear {
-                cropFrameSize = CGSize(width: cropWidth, height: cropHeight)
-                calculateInitialScale()
+            // Instruction text
+            VStack {
+                Spacer()
+                Text("Pinch to zoom, drag to position")
+                    .font(.caption)
+                    .foregroundColor(.white.opacity(0.7))
+                    .padding(.bottom, 40)
             }
         }
+        .background(
+            GeometryReader { geometry in
+                Color.clear
+                    .onAppear {
+                        viewSize = geometry.size
+                    }
+                    .onChange(of: geometry.size) { _, newSize in
+                        viewSize = newSize
+                    }
+            }
+        )
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -67,7 +76,7 @@ struct CropView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Done") {
-                    croppedImage = cropImage()
+                    croppedImage = performCrop()
                     dismiss()
                 }
             }
@@ -86,7 +95,6 @@ struct CropView: View {
             }
             .onEnded { _ in
                 lastOffset = offset
-                constrainOffset()
             }
     }
 
@@ -94,91 +102,20 @@ struct CropView: View {
         MagnificationGesture()
             .onChanged { value in
                 let newScale = lastScale * value
-                scale = max(1.0, min(newScale, 5.0)) // Limit zoom between 1x and 5x
+                scale = max(1.0, min(newScale, 5.0))
             }
             .onEnded { _ in
                 lastScale = scale
-                constrainOffset()
             }
     }
 
-    // MARK: - UI Components
+    // MARK: - Cropping
 
-    private func cropCorners(width: CGFloat, height: CGFloat) -> some View {
-        let cornerSize: CGFloat = 20
-        let cornerWidth: CGFloat = 3
-
-        return ZStack {
-            // Top-left
-            Path { path in
-                path.move(to: CGPoint(x: -width/2, y: -height/2 + cornerSize))
-                path.addLine(to: CGPoint(x: -width/2, y: -height/2))
-                path.addLine(to: CGPoint(x: -width/2 + cornerSize, y: -height/2))
-            }
-            .stroke(Color.white, lineWidth: cornerWidth)
-
-            // Top-right
-            Path { path in
-                path.move(to: CGPoint(x: width/2 - cornerSize, y: -height/2))
-                path.addLine(to: CGPoint(x: width/2, y: -height/2))
-                path.addLine(to: CGPoint(x: width/2, y: -height/2 + cornerSize))
-            }
-            .stroke(Color.white, lineWidth: cornerWidth)
-
-            // Bottom-left
-            Path { path in
-                path.move(to: CGPoint(x: -width/2, y: height/2 - cornerSize))
-                path.addLine(to: CGPoint(x: -width/2, y: height/2))
-                path.addLine(to: CGPoint(x: -width/2 + cornerSize, y: height/2))
-            }
-            .stroke(Color.white, lineWidth: cornerWidth)
-
-            // Bottom-right
-            Path { path in
-                path.move(to: CGPoint(x: width/2 - cornerSize, y: height/2))
-                path.addLine(to: CGPoint(x: width/2, y: height/2))
-                path.addLine(to: CGPoint(x: width/2, y: height/2 - cornerSize))
-            }
-            .stroke(Color.white, lineWidth: cornerWidth)
-        }
-    }
-
-    // MARK: - Helpers
-
-    private func calculateInitialScale() {
-        guard cropFrameSize.width > 0, cropFrameSize.height > 0 else { return }
-
-        let imageAspect = image.size.width / image.size.height
-        let cropAspect = aspectRatio
-
-        if imageAspect > cropAspect {
-            // Image is wider than crop frame - scale to fit height
-            scale = 1.0
-        } else {
-            // Image is taller than crop frame - scale to fit width
-            scale = 1.0
-        }
-        lastScale = scale
-    }
-
-    private func constrainOffset() {
-        // Keep the image within bounds so the crop frame is always filled
-        let scaledWidth = image.size.width * scale
-        let scaledHeight = image.size.height * scale
-
-        let maxOffsetX = max(0, (scaledWidth - cropFrameSize.width) / 2)
-        let maxOffsetY = max(0, (scaledHeight - cropFrameSize.height) / 2)
-
-        offset.width = min(maxOffsetX, max(-maxOffsetX, offset.width))
-        offset.height = min(maxOffsetY, max(-maxOffsetY, offset.height))
-        lastOffset = offset
-    }
-
-    private func cropImage() -> UIImage {
+    private func performCrop() -> UIImage {
         image.cropToInstagramPortrait(
             scale: scale,
             offset: offset,
-            viewSize: cropFrameSize
+            viewSize: CGSize(width: cropWidth, height: cropHeight)
         ) ?? image
     }
 }
@@ -186,7 +123,7 @@ struct CropView: View {
 #Preview {
     NavigationStack {
         CropView(
-            image: UIImage(systemName: "photo")!,
+            image: UIImage(systemName: "photo.fill")!,
             croppedImage: .constant(nil)
         )
     }

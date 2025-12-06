@@ -2,20 +2,28 @@ import SwiftUI
 import PhotosUI
 import AVKit
 
+/// Wrapper to make UIImage identifiable for sheet presentation
+struct IdentifiableImage: Identifiable {
+    let id = UUID()
+    let image: UIImage
+}
+
 struct ContentView: View {
+    @ObservedObject var sharedAudioState: SharedAudioState
+
     @State private var selectedPhotoItem: PhotosPickerItem?
-    @State private var selectedImage: UIImage?
+    @State private var imageToCrop: IdentifiableImage?
     @State private var croppedImage: UIImage?
     @State private var audioURL: URL?
     @State private var generatedVideoURL: URL?
 
-    @State private var showCropView = false
     @State private var showAudioPicker = false
     @State private var showVideoPreview = false
     @State private var showShareSheet = false
 
     @State private var isGenerating = false
     @State private var generationProgress: Double = 0
+    @State private var generationTask: Task<Void, Never>?
     @State private var errorMessage: String?
     @State private var showError = false
 
@@ -39,11 +47,14 @@ struct ContentView: View {
             }
             .padding()
             .navigationTitle("Song Cover")
-            .sheet(isPresented: $showCropView) {
-                if let image = selectedImage {
-                    NavigationStack {
-                        CropView(image: image, croppedImage: $croppedImage)
-                    }
+            .sheet(item: $imageToCrop, onDismiss: {
+                // Reset if user cancelled without cropping
+                if croppedImage == nil {
+                    selectedPhotoItem = nil
+                }
+            }) { item in
+                NavigationStack {
+                    CropView(image: item.image, croppedImage: $croppedImage)
                 }
             }
             .sheet(isPresented: $showAudioPicker) {
@@ -71,6 +82,12 @@ struct ContentView: View {
             .onChange(of: selectedPhotoItem) { _, newItem in
                 loadImage(from: newItem)
             }
+            .onChange(of: sharedAudioState.audioURL) { _, newURL in
+                if let url = newURL {
+                    audioURL = url
+                    sharedAudioState.audioURL = nil // Clear after consuming
+                }
+            }
         }
     }
 
@@ -89,21 +106,25 @@ struct ContentView: View {
                             .stroke(Color.secondary.opacity(0.3), lineWidth: 1)
                     )
 
-                Button("Change Image") {
-                    selectedImage = nil
-                    croppedImage = nil
+                if !isGenerating {
+                    Button("Change Image") {
+                        self.imageToCrop = nil
+                        self.croppedImage = nil
+                        self.selectedPhotoItem = nil
+                    }
+                    .font(.subheadline)
                 }
-                .font(.subheadline)
             } else {
                 PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
                     Label("Select Image", systemImage: "photo.on.rectangle")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.blue)
+                        .background(isGenerating ? Color.gray : Color.blue)
                         .foregroundColor(.white)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
+                .disabled(isGenerating)
                 .accessibilityLabel("Select an image from your photo library")
             }
         }
@@ -121,13 +142,15 @@ struct ContentView: View {
                         .lineLimit(1)
                         .truncationMode(.middle)
                     Spacer()
-                    Button {
-                        self.audioURL = nil
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundColor(.secondary)
+                    if !isGenerating {
+                        Button {
+                            self.audioURL = nil
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundColor(.secondary)
+                        }
+                        .accessibilityLabel("Remove selected audio")
                     }
-                    .accessibilityLabel("Remove selected audio")
                 }
                 .padding()
                 .background(Color.secondary.opacity(0.1))
@@ -140,10 +163,11 @@ struct ContentView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.green)
+                        .background(isGenerating ? Color.gray : Color.green)
                         .foregroundColor(.white)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
+                .disabled(isGenerating)
                 .accessibilityLabel("Select an audio file from your files")
             }
         }
@@ -154,11 +178,25 @@ struct ContentView: View {
     private var generateButton: some View {
         VStack(spacing: 12) {
             if isGenerating {
-                ProgressView(value: generationProgress) {
-                    Text("Generating video...")
-                        .font(.subheadline)
+                VStack(spacing: 16) {
+                    ProgressView(value: generationProgress) {
+                        Text("Generating video...")
+                            .font(.subheadline)
+                    }
+                    .progressViewStyle(.linear)
+
+                    Button {
+                        cancelGeneration()
+                    } label: {
+                        Label("Cancel", systemImage: "xmark.circle")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color.red)
+                            .foregroundColor(.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
                 }
-                .progressViewStyle(.linear)
                 .padding()
             } else {
                 Button {
@@ -180,6 +218,13 @@ struct ContentView: View {
         .padding(.bottom, 32)
     }
 
+    private func cancelGeneration() {
+        generationTask?.cancel()
+        generationTask = nil
+        isGenerating = false
+        generationProgress = 0
+    }
+
     // MARK: - Helpers
 
     private var canGenerate: Bool {
@@ -191,12 +236,23 @@ struct ContentView: View {
 
         Task {
             do {
-                if let data = try await item.loadTransferable(type: Data.self),
-                   let image = UIImage(data: data) {
+                guard let data = try await item.loadTransferable(type: Data.self) else {
                     await MainActor.run {
-                        selectedImage = image
-                        showCropView = true
+                        errorMessage = "Could not load image data"
+                        showError = true
                     }
+                    return
+                }
+                guard let image = UIImage(data: data) else {
+                    await MainActor.run {
+                        errorMessage = "Could not decode image"
+                        showError = true
+                    }
+                    return
+                }
+                await MainActor.run {
+                    // Setting imageToCrop triggers the sheet via sheet(item:)
+                    imageToCrop = IdentifiableImage(image: image)
                 }
             } catch {
                 await MainActor.run {
@@ -217,7 +273,7 @@ struct ContentView: View {
             .appendingPathComponent(UUID().uuidString)
             .appendingPathExtension("mp4")
 
-        Task {
+        generationTask = Task {
             do {
                 try await videoGenerator.generateVideo(
                     from: image,
@@ -231,12 +287,16 @@ struct ContentView: View {
 
                 await MainActor.run {
                     isGenerating = false
+                    generationTask = nil
                     generatedVideoURL = outputURL
                     showVideoPreview = true
                 }
+            } catch is CancellationError {
+                // User cancelled - already handled in cancelGeneration()
             } catch {
                 await MainActor.run {
                     isGenerating = false
+                    generationTask = nil
                     errorMessage = "Video generation failed: \(error.localizedDescription)"
                     showError = true
                 }
@@ -246,5 +306,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ContentView(sharedAudioState: SharedAudioState())
 }

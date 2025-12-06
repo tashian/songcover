@@ -18,7 +18,9 @@ extension UIImage {
         let targetWidth: CGFloat = 1080
         let targetHeight: CGFloat = 1350
 
-        guard let cgImage = self.cgImage else { return nil }
+        // Normalize image orientation first to ensure cgImage matches visual orientation
+        let normalizedImage = normalizedOrientation()
+        guard let cgImage = normalizedImage.cgImage else { return nil }
         guard viewSize.width > 0, viewSize.height > 0 else { return nil }
 
         let imageWidth = CGFloat(cgImage.width)
@@ -148,5 +150,18 @@ extension UIImage {
         context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
 
         return buffer
+    }
+
+    /// Returns a new image with normalized orientation (always .up).
+    /// This ensures the pixel data matches the visual representation.
+    func normalizedOrientation() -> UIImage {
+        guard imageOrientation != .up else { return self }
+
+        UIGraphicsBeginImageContextWithOptions(size, false, scale)
+        draw(in: CGRect(origin: .zero, size: size))
+        let normalizedImage = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+
+        return normalizedImage ?? self
     }
 }

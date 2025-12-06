@@ -1,0 +1,15 @@
+{
+  "originHash" : "f8cb72881981592a75f512bafd7be2c1d03b2d5550fa8fd46e386526111b8818",
+  "pins" : [
+    {
+      "identity" : "swift-video-generator",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/dev-labs-bg/swift-video-generator.git",
+      "state" : {
+        "revision" : "0735b1ea6a9cd28e0fd952e4b1801367fddd5501",
+        "version" : "1.4.1"
+      }
+    }
+  ],
+  "version" : 3
+}
